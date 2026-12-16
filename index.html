@@ -1,52 +1,196 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="sr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b2a">
   <title>Winter Mystery | Tajna misija</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <main class="shell">
-  <header class="topline"><span class="seal">CLASSIFIED</span><span class="year">NEW YEAR · 2027</span></header>
-  <section class="hero" id="intro">
-    <div class="snowflake">❄</div>
-    <p class="eyebrow">POSEBNA NOVOGODIŠNJA MISIJA</p>
+
+  <header class="topline">
+    <span class="seal">CLASSIFIED · 2027</span>
+    <span class="year">NOVOGODIŠNJA MISIJA</span>
+  </header>
+
+  <!-- POCETNI EKRAN -->
+  <section id="intro" class="hero">
+    <div class="hero-emblem">✧</div>
+    <p class="eyebrow">POVERLJIVO · SAMO ZA TEBE</p>
+
     <h1>WINTER<br><em>MYSTERY</em></h1>
-    <p class="intro">Neke avanture zaslužuju da se ponove.<br>Ali prvo moraš da otkriješ šta se krije iza tragova.</p>
-    <button id="startButton" class="primary">ZAPOČNI MISIJU <span>→</span></button>
+
+    <p class="intro">
+      Nova godina donosi posebnu avanturu.
+      Pred tobom je pet tragova.
+      Reši ih i otkrij šta te čeka.
+    </p>
+
+    <button id="startButton" class="primary">
+      ZAPOČNI AVANTURU →
+    </button>
   </section>
 
-  <section id="game" class="game hidden" aria-live="polite">
-    <div class="progress-label"><span id="stageLabel">TRAG 1 OD 5</span><span id="progressText">0%</span></div>
-    <div class="progress"><span id="progressBar"></span></div>
-    <article class="card">
-      <p class="eyebrow" id="category">ZAGONETKA</p>
-      <h2 id="questionTitle">Prvi trag</h2>
-      <p id="questionText" class="question"></p>
-      <div id="extra" class="extra hidden"></div>
-      <form id="answerForm">
-        <label class="sr-only" for="answer">Tvoj odgovor</label>
-        <input id="answer" type="text" autocomplete="off" placeholder="Upiši odgovor..." required>
-        <button class="primary" type="submit">PROVERI <span>→</span></button>
-      </form>
-      <p id="feedback" class="feedback" role="status"></p>
-      <button id="hintButton" class="hint-button" type="button">Treba mi mali nagoveštaj</button>
-      <p id="hint" class="hint hidden"></p>
+  <!-- ZAGONETKE -->
+  <section id="game" class="game hidden">
+
+    <div class="progress-label">
+      <span id="stageLabel">TRAG 1 OD 5</span>
+      <span id="progressText">0%</span>
+    </div>
+
+    <div class="progress">
+      <span id="progressBar"></span>
+    </div>
+
+    <article id="puzzleScene" class="puzzle-scene">
+
+      <div class="card">
+
+        <p class="eyebrow" id="category">ZAGONETKA</p>
+
+        <h2 id="questionTitle"></h2>
+
+        <p id="questionText" class="question"></p>
+
+        <div id="extra" class="extra hidden"></div>
+
+        <form id="answerForm">
+          <input
+            id="answer"
+            type="text"
+            placeholder="Upiši odgovor..."
+            autocomplete="off"
+            required
+          >
+
+          <button class="primary" type="submit">
+            PROVERI →
+          </button>
+        </form>
+
+        <p id="feedback" class="feedback"></p>
+
+        <button id="hintButton" class="hint-button" type="button">
+          Treba mi mali nagoveštaj
+        </button>
+
+        <p id="hint" class="hint hidden"></p>
+
+      </div>
+
+      <div class="photo-caption">
+        TARA · ZIMSKA AVANTURA
+      </div>
+
     </article>
-    <p class="small-note">Pažljivo čitaj. Svaki trag vodi bliže odgovoru.</p>
   </section>
 
+  <!-- LAZNO PUTOVANJE -->
   <section id="finish" class="finish hidden">
-    <div class="snowflake">✧</div>
+
+    <div class="sparkle">✧ ❄ ✧</div>
+
     <p class="eyebrow">SISTEM: PRISTUP ODOBREN</p>
-    <h2>SVI TRAGOVI<br><em>SU REŠENI.</em></h2>
-    <p class="intro">Pronašla si tajnu. Sada je vreme da otvoriš svoju potvrdu.</p>
-    <a class="primary link-button" href="reveal.html">OTVORI POTVRDU REZERVACIJE <span>→</span></a>
+
+    <h2>ČESTITAMO!<br>
+      <em>OSVOJILA SI PUTOVANJE!</em>
+    </h2>
+
+    <p class="intro">
+      Svi tragovi su rešeni.
+      Evo podataka o tvojoj nagradi:
+    </p>
+
+    <div class="travel-card">
+
+      <div class="travel-card-top">
+        <span>TAJNI DOSIJE · REZERVACIJA</span>
+        <b>POTVRĐENO</b>
+      </div>
+
+      <div class="travel-row">
+        <small>DESTINACIJA</small>
+        <strong>Tara, Srbija</strong>
+      </div>
+
+      <div class="travel-row">
+        <small>DATUM PUTOVANJA</small>
+        <strong>4–6. januar 2027.</strong>
+      </div>
+
+      <div class="travel-row">
+        <small>TRAJANJE</small>
+        <strong>2 noćenja</strong>
+      </div>
+
+      <p class="travel-note">
+        Spakuj se za zimsku avanturu!
+      </p>
+
+    </div>
+
+    <button id="saveTripButton" class="primary">
+      SAČUVAJ PODATKE O PUTOVANJU →
+    </button>
+
   </section>
-  <footer>WINTER MYSTERY <span>•</span> 01 / 2027</footer>
+
+  <!-- PRAVO IZNENADJENJE -->
+  <section id="realReveal" class="real-reveal hidden">
+
+    <div class="sparkle">✦ ✧ ✦</div>
+
+    <p class="eyebrow">ČEKAJ… POSTOJI JOŠ JEDNA TAJNA</p>
+
+    <h2>OVO JE BILA<br>
+      <em>SAMO MALA PODVALA!</em>
+    </h2>
+
+    <p class="intro">
+      Pravo iznenađenje tek počinje.
+    </p>
+
+    <div class="real-trip-art">
+      <img
+        src="assets/real-surprise.png"
+        alt="KATSEYE i Sziget Festival"
+      >
+    </div>
+
+    <p class="real-date">11. AVGUST 2027.</p>
+
+    <p class="real-copy">
+      Srećna Nova godina! Mislila si da znaš gde ideš…
+      <br>
+      <em>Ali prava avantura tek počinje.</em>
+    </p>
+
+    <a
+      class="primary link-button"
+      href="https://share.google/URPlfSsNa7F1lwZKi"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      OTKRIJ PRAVU POTVRDU ↗
+    </a>
+
+    <p class="love-note">
+      Spremi se za nešto potpuno drugačije. ❤️
+    </p>
+
+  </section>
+
+  <footer>
+    WINTER MYSTERY · TAJNA MISIJA 2027
+  </footer>
+
 </main>
+
 <script src="script.js"></script>
+
 </body>
 </html>
