@@ -44,8 +44,8 @@ const photoBackgrounds = [
   "https://media.smestajusrbiji.rs/variants/c690a829-ac82-4732-a0bd-0ec1765c928c/medium.webp",
   "https://media.smestajusrbiji.rs/variants/c5a505fa-72bc-4bee-981e-dc04cb293030/medium.webp",
   "https://media.smestajusrbiji.rs/variants/1802cd42-6ec4-4ae6-a9e8-eee372df7acf/medium.webp",
-  "https://media.smestajusrbiji.rs/variants/e0b6d537-8022-4f13-a6bc-f54e123f40dc/medium.webp",
-  "https://media.smestajusrbiji.rs/variants/c690a829-ac82-4732-a0bd-0ec1765c928c/medium.webp"
+  "https://media.smestajusrbiji.rs/variants/c690a829-ac82-4732-a0bd-0ec1765c928c/medium.webp",
+  "https://media.smestajusrbiji.rs/variants/e0b6d537-8022-4f13-a6bc-f54e123f40dc/medium.webp"
 ];
 
 let current = 0;
@@ -79,8 +79,6 @@ function render() {
 
   $("puzzleScene").style.backgroundImage =
     `linear-gradient(rgba(5,12,20,.2),rgba(5,12,20,.55)),url("${photoBackgrounds[current]}")`;
-
-  $("puzzleScene").classList.toggle("snowing", p.answer.includes("sneg"));
 
   $("answer").value = "";
   $("feedback").textContent = "";
