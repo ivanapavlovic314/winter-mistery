@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+:root{--navy:#101b2a;--gold:#d9c69b;--cream:#f4efe4;--muted:#b9c2cd;--line:rgba(217,198,155,.28)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,rgba(69,100,128,.35),transparent 52%),linear-gradient(145deg,#0b1420,var(--navy) 55%,#142438);font-family:Montserrat,sans-serif;display:flex;justify-content:center;padding:22px 14px}
+.shell{width:min(100%,720px);min-height:calc(100vh - 44px);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px);display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.shell:before,.shell:after{content:"✧";position:absolute;color:rgba(217,198,155,.18);font-size:90px;pointer-events:none}
+.shell:before{top:16%;right:5%}.shell:after{bottom:13%;left:4%;font-size:58px}
+.topline,.progress-label{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.seal{border:1px solid var(--gold);color:var(--gold);padding:7px 10px;font-size:9px;letter-spacing:.2em}
+.year,.eyebrow,footer,.small-note{font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.hero{text-align:center;margin:auto 0;padding:70px 0;position:relative;z-index:1}
+.snowflake{color:var(--gold);font-size:38px;margin-bottom:22px}
+.hero h1,.finish h2{font-family:"Cormorant Garamond",serif;font-size:clamp(58px,13vw,100px);line-height:.78;letter-spacing:.04em;margin:18px 0 28px}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+.intro{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,4vw,25px);line-height:1.45;color:#e4e0d8;margin:25px auto 34px}
+.primary{border:1px solid var(--gold);background:var(--gold);color:#172334;padding:16px 20px;font:700 10px Montserrat,sans-serif;letter-spacing:.13em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:20px;cursor:pointer;transition:.2s}
+.primary:hover{background:#efe2c2;transform:translateY(-2px)}
+.primary span{font-size:16px}
+.game,.finish{position:relative;z-index:1;margin:auto 0;padding:42px 0}
+.progress-label{font-size:10px;letter-spacing:.15em;color:var(--muted);margin-bottom:10px}
+.progress{height:3px;background:#344355;margin-bottom:28px}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.card{border:1px solid var(--line);background:rgba(255,255,255,.035);padding:clamp(22px,5vw,38px);border-radius:14px}
+.card h2,.finish h2{font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:500;margin:8px 0 14px}
+.question{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.45;color:#eee8dc}
+.extra{font-size:23px;letter-spacing:.2em;text-align:center;color:var(--gold);padding:12px}
+form{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+input{flex:1;min-width:160px;background:#0b1521;border:1px solid #536173;color:white;padding:15px;font:14px Montserrat,sans-serif;border-radius:2px}
+input:focus{outline:1px solid var(--gold)}
+.feedback{min-height:20px;font-size:12px;color:var(--gold)}
+.hint-button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:12px Montserrat,sans-serif;padding:4px 0}
+.hint{color:#d7dce1;font-size:12px;line-height:1.5}
+.small-note{text-align:center;margin-top:22px}
+.finish{text-align:center}
+.finish h2{font-size:clamp(44px,10vw,70px);line-height:.95}
+.link-button{margin-top:10px}
+.reveal-shell{justify-content:space-between}
+.reveal-card{text-align:center;margin:auto 0;padding:55px 10px;position:relative;z-index:1}
+.sparkle{font-size:32px;color:var(--gold);margin-bottom:24px}
+.reveal-title{font:600 clamp(54px,12vw,86px)/.88 "Cormorant Garamond",serif;color:var(--cream);margin:22px 0}
+.reveal-line{font:italic 30px "Cormorant Garamond",serif;color:var(--gold);margin:25px 0 30px}
+.surprise-link{max-width:100%;line-height:1.5}
+.reveal-footer{font:italic 22px "Cormorant Garamond",serif;color:#d8dfe6;margin-top:34px}
+footer{text-align:center;margin-top:38px;position:relative;z-index:1}
+footer span{color:var(--gold);padding:0 8px}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:480px){.topline{align-items:flex-start}.year{font-size:8px}.hero{padding:48px 0}.card h2{font-size:36px}form{flex-direction:column}form .primary{width:100%}}

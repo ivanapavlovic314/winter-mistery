@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
+  <title>Winter Mystery | Tajna misija</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topline"><span class="seal">CLASSIFIED</span><span class="year">NEW YEAR · 2027</span></header>
+  <section class="hero" id="intro">
+    <div class="snowflake">❄</div>
+    <p class="eyebrow">POSEBNA NOVOGODIŠNJA MISIJA</p>
+    <h1>WINTER<br><em>MYSTERY</em></h1>
+    <p class="intro">Neke avanture zaslužuju da se ponove.<br>Ali prvo moraš da otkriješ šta se krije iza tragova.</p>
+    <button id="startButton" class="primary">ZAPOČNI MISIJU <span>→</span></button>
+  </section>
+
+  <section id="game" class="game hidden" aria-live="polite">
+    <div class="progress-label"><span id="stageLabel">TRAG 1 OD 5</span><span id="progressText">0%</span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <article class="card">
+      <p class="eyebrow" id="category">ZAGONETKA</p>
+      <h2 id="questionTitle">Prvi trag</h2>
+      <p id="questionText" class="question"></p>
+      <div id="extra" class="extra hidden"></div>
+      <form id="answerForm">
+        <label class="sr-only" for="answer">Tvoj odgovor</label>
+        <input id="answer" type="text" autocomplete="off" placeholder="Upiši odgovor..." required>
+        <button class="primary" type="submit">PROVERI <span>→</span></button>
+      </form>
+      <p id="feedback" class="feedback" role="status"></p>
+      <button id="hintButton" class="hint-button" type="button">Treba mi mali nagoveštaj</button>
+      <p id="hint" class="hint hidden"></p>
+    </article>
+    <p class="small-note">Pažljivo čitaj. Svaki trag vodi bliže odgovoru.</p>
+  </section>
+
+  <section id="finish" class="finish hidden">
+    <div class="snowflake">✧</div>
+    <p class="eyebrow">SISTEM: PRISTUP ODOBREN</p>
+    <h2>SVI TRAGOVI<br><em>SU REŠENI.</em></h2>
+    <p class="intro">Pronašla si tajnu. Sada je vreme da otvoriš svoju potvrdu.</p>
+    <a class="primary link-button" href="reveal.html">OTVORI POTVRDU REZERVACIJE <span>→</span></a>
+  </section>
+  <footer>WINTER MYSTERY <span>•</span> 01 / 2027</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
