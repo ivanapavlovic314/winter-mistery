@@ -139,3 +139,9 @@ $("saveTripButton").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 
 });
+
+// Ako assets/real-surprise.png još nije postavljena, sakrij okvir umesto pokvarene slike.
+const surpriseImg = $("realSurpriseImg");
+const hideSurpriseArt = () => $("realSurpriseArt").classList.add("hidden");
+surpriseImg.addEventListener("error", hideSurpriseArt);
+if (surpriseImg.complete && surpriseImg.naturalWidth === 0) hideSurpriseArt();

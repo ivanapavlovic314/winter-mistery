@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2a">
   <title>Winter Mystery | Tajna misija</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -30,12 +31,12 @@
     </p>
 
     <button id="startButton" class="primary">
-      ZAPOČNI AVANTURU →
+      ZAPOČNI AVANTURU <span>→</span>
     </button>
   </section>
 
   <!-- ZAGONETKE -->
-  <section id="game" class="game hidden">
+  <section id="game" class="game hidden" aria-live="polite">
 
     <div class="progress-label">
       <span id="stageLabel">TRAG 1 OD 5</span>
@@ -59,6 +60,7 @@
         <div id="extra" class="extra hidden"></div>
 
         <form id="answerForm">
+          <label class="sr-only" for="answer">Tvoj odgovor</label>
           <input
             id="answer"
             type="text"
@@ -68,11 +70,11 @@
           >
 
           <button class="primary" type="submit">
-            PROVERI →
+            PROVERI <span>→</span>
           </button>
         </form>
 
-        <p id="feedback" class="feedback"></p>
+        <p id="feedback" class="feedback" role="status"></p>
 
         <button id="hintButton" class="hint-button" type="button">
           Treba mi mali nagoveštaj
@@ -134,7 +136,7 @@
     </div>
 
     <button id="saveTripButton" class="primary">
-      SAČUVAJ PODATKE O PUTOVANJU →
+      SAČUVAJ PODATKE O PUTOVANJU <span>→</span>
     </button>
 
   </section>
@@ -154,8 +156,9 @@
       Pravo iznenađenje tek počinje.
     </p>
 
-    <div class="real-trip-art">
+    <div id="realSurpriseArt" class="real-trip-art">
       <img
+        id="realSurpriseImg"
         src="assets/real-surprise.png"
         alt="KATSEYE i Sziget Festival"
       >
@@ -175,7 +178,7 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      OTKRIJ PRAVU POTVRDU ↗
+      OTKRIJ PRAVU POTVRDU <span>↗</span>
     </a>
 
     <p class="love-note">
