@@ -80,6 +80,8 @@ function render() {
   $("puzzleScene").style.backgroundImage =
     `linear-gradient(rgba(5,12,20,.2),rgba(5,12,20,.55)),url("${photoBackgrounds[current]}")`;
 
+  $("puzzleScene").classList.toggle("snowing", p.answer.includes("sneg"));
+
   $("answer").value = "";
   $("feedback").textContent = "";
   $("hint").textContent = "";
@@ -134,10 +136,27 @@ $("hintButton").addEventListener("click", () => {
 
 $("saveTripButton").addEventListener("click", () => {
 
+  $("saveTripButton").disabled = true;
   $("finish").classList.add("hidden");
-  $("realReveal").classList.remove("hidden");
-
+  $("countdown").classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Odbrojavanje 3, 2, 1 pre otkrivanja pravog iznenađenja.
+  let n = 3;
+  const tick = () => {
+    const el = $("countdownNumber");
+    el.textContent = n;
+    el.classList.remove("tick");
+    void el.offsetWidth;
+    el.classList.add("tick");
+    n--;
+    window.setTimeout(n > 0 ? tick : reveal, 1000);
+  };
+  const reveal = () => {
+    $("countdown").classList.add("hidden");
+    $("realReveal").classList.remove("hidden");
+  };
+  tick();
 
 });
 
