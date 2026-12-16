@@ -78,7 +78,7 @@ function render() {
   $("extra").classList.toggle("hidden", !p.extra);
 
   $("puzzleScene").style.backgroundImage =
-    `linear-gradient(rgba(5,12,20,.65),rgba(5,12,20,.65)),url("${photoBackgrounds[current]}")`;
+    `linear-gradient(rgba(5,12,20,.2),rgba(5,12,20,.55)),url("${photoBackgrounds[current]}")`;
 
   $("answer").value = "";
   $("feedback").textContent = "";
@@ -105,6 +105,7 @@ $("answerForm").addEventListener("submit", event => {
 
       $("game").classList.add("hidden");
       $("finish").classList.remove("hidden");
+      showTravelPhoto();
 
       window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -145,3 +146,14 @@ const surpriseImg = $("realSurpriseImg");
 const hideSurpriseArt = () => $("realSurpriseArt").classList.add("hidden");
 surpriseImg.addEventListener("error", hideSurpriseArt);
 if (surpriseImg.complete && surpriseImg.naturalWidth === 0) hideSurpriseArt();
+
+// Fotografija Tare na kartici lažnog putovanja; prikazuje se samo ako se učita.
+function showTravelPhoto() {
+  const url = photoBackgrounds[1];
+  const img = new Image();
+  img.onload = () => {
+    $("travelPhoto").style.backgroundImage = `url("${url}")`;
+    $("travelPhoto").classList.remove("hidden");
+  };
+  img.src = url;
+}

@@ -66,13 +66,13 @@ footer span{color:var(--gold);padding:0 8px}
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 25px;
+  padding: 60px 25px;
 }
 
 .puzzle-scene .card {
   width: min(100%, 590px);
-  background: rgba(8,17,28,.82);
-  backdrop-filter: blur(7px);
+  background: rgba(8,17,28,.6);
+  backdrop-filter: blur(3px);
   padding: 30px;
   border-radius: 12px;
   border: 1px solid rgba(255,255,255,.25);
@@ -96,6 +96,14 @@ footer span{color:var(--gold);padding:0 8px}
   background: linear-gradient(135deg,#eee4cf,#d5c29f);
   border: 1px solid #b9a57f;
   box-shadow: 0 10px 28px rgba(0,0,0,.25);
+}
+
+.travel-photo {
+  height: 190px;
+  margin: -22px -22px 18px;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid #b9a57f;
 }
 
 .travel-card-top {
@@ -175,7 +183,7 @@ footer span{color:var(--gold);padding:0 8px}
 @media(max-width:560px) {
   .puzzle-scene {
     min-height: 520px;
-    padding: 12px;
+    padding: 70px 12px;
   }
 
   .puzzle-scene .card {
