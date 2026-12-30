@@ -11,68 +11,111 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;600&display=swap">
   <style>
     :root{
-      --navy:#101b2a; --gold:#d9c69b; --cream:#f4efe4;
-      --muted:#b9c2cd; --line:rgba(217,198,155,.28);
+      --gold:#e3d2ac; --cream:#f7f3ea;
+      --muted:#d2d8e0; --line:rgba(227,210,172,.35);
     }
     *{box-sizing:border-box}
+    html,body{height:100%}
     body{
-      margin:0; min-height:100vh; color:var(--cream);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(69,100,128,.35), transparent 52%),
-        linear-gradient(145deg,#0b1420, var(--navy) 55%, #142438);
+      margin:0; color:var(--cream);
       font-family:Montserrat, sans-serif;
-      display:flex; justify-content:center; padding:22px 14px;
+      background:#101b2a;
+      display:flex; align-items:center; justify-content:center;
+      padding:26px 16px;
+      min-height:100svh;
     }
+
+    /* pozadinska slika + zatamnjenje */
+    .bg{
+      position:fixed; inset:0; z-index:0;
+      background-image:url('assets/surprise.jpg');
+      background-size:cover;
+      background-position:center 30%;
+      background-repeat:no-repeat;
+    }
+    .bg:after{
+      content:""; position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(8,14,24,.14), rgba(8,14,24,.52) 72%),
+        linear-gradient(180deg, rgba(8,14,24,.66) 0%, rgba(8,14,24,.22) 32%,
+                        rgba(8,14,24,.34) 64%, rgba(8,14,24,.76) 100%);
+    }
+
     .shell{
-      width:min(100%,720px); min-height:calc(100vh - 44px);
+      position:relative; z-index:1;
+      width:min(100%,660px); min-height:calc(100svh - 52px);
       border:1px solid var(--line); border-radius:22px;
-      padding:clamp(20px,5vw,42px);
+      padding:clamp(22px,5vw,38px);
       display:flex; flex-direction:column;
-      position:relative; overflow:hidden;
-      background:linear-gradient(180deg, rgba(255,255,255,.025), transparent);
-      box-shadow:0 24px 80px rgba(0,0,0,.28);
+      text-shadow:0 2px 10px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.6);
     }
-    .shell:before,.shell:after{
-      content:"✧"; position:absolute; color:rgba(217,198,155,.18);
-      font-size:90px; pointer-events:none;
-    }
-    .shell:before{top:16%; right:5%}
-    .shell:after{bottom:13%; left:4%; font-size:58px}
+
     .topline{display:flex; justify-content:space-between; align-items:center; gap:12px}
     .seal{
       border:1px solid var(--gold); color:var(--gold);
       padding:7px 10px; font-size:9px; letter-spacing:.2em;
+      background:rgba(8,14,24,.35);
     }
     .year{font-size:10px; letter-spacing:.18em; color:var(--muted)}
-    main.card{
-      margin:auto 0; text-align:center;
-      position:relative; z-index:1; padding:50px 10px;
-    }
-    .gift{width:96px; height:96px; margin:0 auto 30px; display:block}
-    .eyebrow{font-size:10px; letter-spacing:.18em; color:var(--muted); margin:0}
+
+    main{margin:auto 0; text-align:center; padding:30px 0}
+
+    .eyebrow{font-size:10px; letter-spacing:.2em; color:var(--muted); margin:0}
     h1{
       font-family:"Cormorant Garamond", serif;
-      font-weight:600; font-size:clamp(50px,11vw,82px); line-height:.9;
-      letter-spacing:.02em; margin:22px 0 0;
+      font-weight:600; font-size:clamp(46px,10vw,74px); line-height:.9;
+      letter-spacing:.02em; margin:16px 0 0;
     }
     h1 em{font-style:normal; color:var(--gold)}
     .line{
       font-family:"Cormorant Garamond", serif;
-      font-size:clamp(19px,4vw,24px); line-height:1.5;
-      color:#e4e0d8; margin:28px auto 0; max-width:30ch;
+      font-size:clamp(18px,3.8vw,23px); line-height:1.5;
+      color:#eae6dc; margin:18px auto 0; max-width:32ch;
     }
-    .rule{
-      display:flex; align-items:center; justify-content:center;
-      gap:14px; margin:38px 0 0; color:var(--gold); font-size:15px;
+
+    .countdown-label{
+      font-size:10px; letter-spacing:.2em; color:var(--muted);
+      margin:42px 0 14px;
     }
-    .rule i{display:block; width:62px; height:1px; background:var(--line)}
+    .countdown{
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:9px; max-width:450px; margin:0 auto;
+    }
+    .unit{
+      border:1px solid var(--line); border-radius:13px;
+      background:rgba(8,14,24,.55);
+      -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+      padding:15px 4px 12px;
+    }
+    .unit b{
+      display:block;
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600; font-size:clamp(30px,7.5vw,42px);
+      line-height:1; color:var(--gold);
+      font-variant-numeric:tabular-nums;
+    }
+    .unit small{
+      display:block; margin-top:8px;
+      font-size:8.5px; letter-spacing:.16em; color:var(--muted);
+    }
+    .target-date{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(21px,4.6vw,27px); color:var(--cream);
+      margin:24px 0 0; letter-spacing:.03em;
+    }
+    .arrived{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(28px,6vw,40px); color:var(--gold); margin:0;
+    }
     footer{
-      text-align:center; margin-top:38px; position:relative; z-index:1;
+      text-align:center; margin-top:auto; padding-top:26px;
       font-size:10px; letter-spacing:.18em; color:var(--muted);
     }
   </style>
 </head>
 <body>
+
+<div class="bg" role="img" aria-label="Iznenađenje"></div>
 
 <div class="shell">
 
@@ -81,29 +124,62 @@
     <span class="year">NOVA GODINA 2027</span>
   </header>
 
-  <main class="card">
-
-    <svg class="gift" viewBox="0 0 100 100" aria-hidden="true">
-      <rect x="18" y="38" width="64" height="48" rx="5" fill="none" stroke="#d9c69b" stroke-width="2.5"/>
-      <rect x="13" y="26" width="74" height="16" rx="4" fill="none" stroke="#d9c69b" stroke-width="2.5"/>
-      <path d="M50 26v60" stroke="#d9c69b" stroke-width="2.5"/>
-      <path d="M50 26c-6-12-22-14-22-5 0 6 10 7 22 5zM50 26c6-12 22-14 22-5 0 6-10 7-22 5z"
-            fill="none" stroke="#d9c69b" stroke-width="2.5" stroke-linejoin="round"/>
-    </svg>
-
+  <main>
     <p class="eyebrow">STATUS</p>
 
     <h1>Poklon je<br><em>preuzet</em></h1>
 
-    <p class="line">Ova stranica više nije aktivna.</p>
+    <p class="line">Sada se samo čeka.</p>
 
-    <div class="rule"><i></i>❄<i></i></div>
+    <p class="countdown-label" id="cdLabel">DO POLASKA</p>
 
+    <div class="countdown" id="countdown">
+      <div class="unit"><b id="d">—</b><small>DANA</small></div>
+      <div class="unit"><b id="h">—</b><small>SATI</small></div>
+      <div class="unit"><b id="m">—</b><small>MINUTA</small></div>
+      <div class="unit"><b id="s">—</b><small>SEKUNDI</small></div>
+    </div>
+
+    <p class="target-date" id="targetDate">8. avgust 2027.</p>
   </main>
 
   <footer>SREĆNA NOVA GODINA</footer>
 
 </div>
+
+<script>
+(function () {
+  var TARGET = new Date('2027-08-08T00:00:00+02:00').getTime();
+  var box = document.getElementById('countdown');
+  var label = document.getElementById('cdLabel');
+  var dateLine = document.getElementById('targetDate');
+  var el = {
+    d: document.getElementById('d'),
+    h: document.getElementById('h'),
+    m: document.getElementById('m'),
+    s: document.getElementById('s')
+  };
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function tick() {
+    var left = TARGET - Date.now();
+    if (left <= 0) {
+      box.style.display = 'none';
+      label.style.display = 'none';
+      dateLine.className = 'arrived';
+      dateLine.textContent = 'Stigao je dan!';
+      clearInterval(timer);
+      return;
+    }
+    var sec = Math.floor(left / 1000);
+    el.d.textContent = Math.floor(sec / 86400);
+    el.h.textContent = pad(Math.floor(sec / 3600) % 24);
+    el.m.textContent = pad(Math.floor(sec / 60) % 60);
+    el.s.textContent = pad(sec % 60);
+  }
+  tick();
+  var timer = setInterval(tick, 1000);
+})();
+</script>
 
 </body>
 </html>
