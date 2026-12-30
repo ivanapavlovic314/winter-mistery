@@ -1,28 +1,185 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2a">
-  <title>Novogodišnje iznenađenje</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="robots" content="noindex">
+  <title>Poklon je preuzet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;600&display=swap">
+  <style>
+    :root{
+      --gold:#e3d2ac; --cream:#f7f3ea;
+      --muted:#d2d8e0; --line:rgba(227,210,172,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--cream);
+      font-family:Montserrat, sans-serif;
+      background:#101b2a;
+      display:flex; align-items:center; justify-content:center;
+      padding:26px 16px;
+      min-height:100svh;
+    }
+
+    /* pozadinska slika + zatamnjenje */
+    .bg{
+      position:fixed; inset:0; z-index:0;
+      background-image:url('assets/surprise.jpg');
+      background-size:cover;
+      background-position:center 30%;
+      background-repeat:no-repeat;
+    }
+    .bg:after{
+      content:""; position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(8,14,24,.14), rgba(8,14,24,.52) 72%),
+        linear-gradient(180deg, rgba(8,14,24,.66) 0%, rgba(8,14,24,.22) 32%,
+                        rgba(8,14,24,.34) 64%, rgba(8,14,24,.76) 100%);
+    }
+
+    .shell{
+      position:relative; z-index:1;
+      width:min(100%,660px); min-height:calc(100svh - 52px);
+      border:1px solid var(--line); border-radius:22px;
+      padding:clamp(22px,5vw,38px);
+      display:flex; flex-direction:column;
+      text-shadow:0 2px 10px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.6);
+    }
+
+    .topline{display:flex; justify-content:space-between; align-items:center; gap:12px}
+    .seal{
+      border:1px solid var(--gold); color:var(--gold);
+      padding:7px 10px; font-size:9px; letter-spacing:.2em;
+      background:rgba(8,14,24,.35);
+    }
+    .year{font-size:10px; letter-spacing:.18em; color:var(--muted)}
+
+    main{margin:auto 0; text-align:center; padding:30px 0}
+
+    .eyebrow{font-size:10px; letter-spacing:.2em; color:var(--muted); margin:0}
+    h1{
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600; font-size:clamp(46px,10vw,74px); line-height:.9;
+      letter-spacing:.02em; margin:16px 0 0;
+    }
+    h1 em{font-style:normal; color:var(--gold)}
+    .line{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(18px,3.8vw,23px); line-height:1.5;
+      color:#eae6dc; margin:18px auto 0; max-width:32ch;
+    }
+
+    .countdown-label{
+      font-size:10px; letter-spacing:.2em; color:var(--muted);
+      margin:42px 0 14px;
+    }
+    .countdown{
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:9px; max-width:450px; margin:0 auto;
+    }
+    .unit{
+      border:1px solid var(--line); border-radius:13px;
+      background:rgba(8,14,24,.55);
+      -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+      padding:15px 4px 12px;
+    }
+    .unit b{
+      display:block;
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600; font-size:clamp(30px,7.5vw,42px);
+      line-height:1; color:var(--gold);
+      font-variant-numeric:tabular-nums;
+    }
+    .unit small{
+      display:block; margin-top:8px;
+      font-size:8.5px; letter-spacing:.16em; color:var(--muted);
+    }
+    .target-date{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(21px,4.6vw,27px); color:var(--cream);
+      margin:24px 0 0; letter-spacing:.03em;
+    }
+    .arrived{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(28px,6vw,40px); color:var(--gold); margin:0;
+    }
+    footer{
+      text-align:center; margin-top:auto; padding-top:26px;
+      font-size:10px; letter-spacing:.18em; color:var(--muted);
+    }
+  </style>
 </head>
 <body>
-<main class="shell reveal-shell">
-  <header class="topline"><span class="seal">REZULTAT MISIJE</span><span class="year">01 · 01 · 2027</span></header>
-  <section class="reveal-card">
-    <div class="sparkle">✧ ❄ ✧</div>
-    <p class="eyebrow">TAJNA JE OTKRIVENA</p>
-    <h1 class="reveal-title">Srećna<br>Nova godina!</h1>
-    <p class="reveal-line">Ideš na…</p>
-    <a class="primary link-button surprise-link"
-       href="https://share.google/URPlfSsNa7F1lwZKi"
-       target="_blank" rel="noopener noreferrer">
-       OTVORI SVOJE IZNENAĐENJE <span>↗</span>
-    </a>
-    <p class="reveal-footer">Spremi se za novu avanturu. ❤️</p>
-  </section>
-  <footer>SA LJUBAVLJU · NOVA GODINA 2027</footer>
-</main>
+
+<div class="bg" role="img" aria-label="Iznenađenje"></div>
+
+<div class="shell">
+
+  <header class="topline">
+    <span class="seal">MISIJA ZAVRŠENA</span>
+    <span class="year">NOVA GODINA 2027</span>
+  </header>
+
+  <main>
+    <p class="eyebrow">STATUS</p>
+
+    <h1>Poklon je<br><em>preuzet</em></h1>
+
+    <p class="line">Sada se samo čeka.</p>
+
+    <p class="countdown-label" id="cdLabel">DO POLASKA</p>
+
+    <div class="countdown" id="countdown">
+      <div class="unit"><b id="d">—</b><small>DANA</small></div>
+      <div class="unit"><b id="h">—</b><small>SATI</small></div>
+      <div class="unit"><b id="m">—</b><small>MINUTA</small></div>
+      <div class="unit"><b id="s">—</b><small>SEKUNDI</small></div>
+    </div>
+
+    <p class="target-date" id="targetDate">11. avgust 2027.</p>
+  </main>
+
+  <footer>SREĆNA NOVA GODINA</footer>
+
+</div>
+
+<script>
+(function () {
+  var TARGET = new Date('2027-08-11T00:00:00+02:00').getTime();
+  var box = document.getElementById('countdown');
+  var label = document.getElementById('cdLabel');
+  var dateLine = document.getElementById('targetDate');
+  var el = {
+    d: document.getElementById('d'),
+    h: document.getElementById('h'),
+    m: document.getElementById('m'),
+    s: document.getElementById('s')
+  };
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function tick() {
+    var left = TARGET - Date.now();
+    if (left <= 0) {
+      box.style.display = 'none';
+      label.style.display = 'none';
+      dateLine.className = 'arrived';
+      dateLine.textContent = 'Stigao je dan!';
+      clearInterval(timer);
+      return;
+    }
+    var sec = Math.floor(left / 1000);
+    el.d.textContent = Math.floor(sec / 86400);
+    el.h.textContent = pad(Math.floor(sec / 3600) % 24);
+    el.m.textContent = pad(Math.floor(sec / 60) % 60);
+    el.s.textContent = pad(sec % 60);
+  }
+  tick();
+  var timer = setInterval(tick, 1000);
+})();
+</script>
+
 </body>
 </html>

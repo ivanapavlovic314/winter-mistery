@@ -1,212 +1,185 @@
-
 <!DOCTYPE html>
 <html lang="sr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2a">
-  <title>Winter Mystery | Tajna misija</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="robots" content="noindex">
+  <title>Poklon je preuzet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;600&display=swap">
+  <style>
+    :root{
+      --gold:#e3d2ac; --cream:#f7f3ea;
+      --muted:#d2d8e0; --line:rgba(227,210,172,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--cream);
+      font-family:Montserrat, sans-serif;
+      background:#101b2a;
+      display:flex; align-items:center; justify-content:center;
+      padding:26px 16px;
+      min-height:100svh;
+    }
+
+    /* pozadinska slika + zatamnjenje */
+    .bg{
+      position:fixed; inset:0; z-index:0;
+      background-image:url('assets/surprise.jpg');
+      background-size:cover;
+      background-position:center 30%;
+      background-repeat:no-repeat;
+    }
+    .bg:after{
+      content:""; position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(8,14,24,.14), rgba(8,14,24,.52) 72%),
+        linear-gradient(180deg, rgba(8,14,24,.66) 0%, rgba(8,14,24,.22) 32%,
+                        rgba(8,14,24,.34) 64%, rgba(8,14,24,.76) 100%);
+    }
+
+    .shell{
+      position:relative; z-index:1;
+      width:min(100%,660px); min-height:calc(100svh - 52px);
+      border:1px solid var(--line); border-radius:22px;
+      padding:clamp(22px,5vw,38px);
+      display:flex; flex-direction:column;
+      text-shadow:0 2px 10px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.6);
+    }
+
+    .topline{display:flex; justify-content:space-between; align-items:center; gap:12px}
+    .seal{
+      border:1px solid var(--gold); color:var(--gold);
+      padding:7px 10px; font-size:9px; letter-spacing:.2em;
+      background:rgba(8,14,24,.35);
+    }
+    .year{font-size:10px; letter-spacing:.18em; color:var(--muted)}
+
+    main{margin:auto 0; text-align:center; padding:30px 0}
+
+    .eyebrow{font-size:10px; letter-spacing:.2em; color:var(--muted); margin:0}
+    h1{
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600; font-size:clamp(46px,10vw,74px); line-height:.9;
+      letter-spacing:.02em; margin:16px 0 0;
+    }
+    h1 em{font-style:normal; color:var(--gold)}
+    .line{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(18px,3.8vw,23px); line-height:1.5;
+      color:#eae6dc; margin:18px auto 0; max-width:32ch;
+    }
+
+    .countdown-label{
+      font-size:10px; letter-spacing:.2em; color:var(--muted);
+      margin:42px 0 14px;
+    }
+    .countdown{
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:9px; max-width:450px; margin:0 auto;
+    }
+    .unit{
+      border:1px solid var(--line); border-radius:13px;
+      background:rgba(8,14,24,.55);
+      -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+      padding:15px 4px 12px;
+    }
+    .unit b{
+      display:block;
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600; font-size:clamp(30px,7.5vw,42px);
+      line-height:1; color:var(--gold);
+      font-variant-numeric:tabular-nums;
+    }
+    .unit small{
+      display:block; margin-top:8px;
+      font-size:8.5px; letter-spacing:.16em; color:var(--muted);
+    }
+    .target-date{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(21px,4.6vw,27px); color:var(--cream);
+      margin:24px 0 0; letter-spacing:.03em;
+    }
+    .arrived{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(28px,6vw,40px); color:var(--gold); margin:0;
+    }
+    footer{
+      text-align:center; margin-top:auto; padding-top:26px;
+      font-size:10px; letter-spacing:.18em; color:var(--muted);
+    }
+  </style>
 </head>
 <body>
 
-<main class="shell">
+<div class="bg" role="img" aria-label="Iznenađenje"></div>
 
-  <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="ornament ornament-left" aria-hidden="true"></div>
-  <div class="ornament ornament-right" aria-hidden="true"></div>
+<div class="shell">
 
   <header class="topline">
-    <span class="seal">CLASSIFIED · 2027</span>
-    <span class="year">NOVOGODIŠNJA MISIJA</span>
+    <span class="seal">MISIJA ZAVRŠENA</span>
+    <span class="year">NOVA GODINA 2027</span>
   </header>
 
-  <!-- POCETNI EKRAN -->
-  <section id="intro" class="hero">
-    <div class="hero-emblem" aria-hidden="true"><svg class="tree" viewBox="0 0 120 150"><path class="tree-star" d="M60 4l4.5 9.5 10.5 1.3-7.7 7.2 2 10.3L60 27.2l-9.3 5.1 2-10.3-7.7-7.2 10.5-1.3z"/><path class="tree-body" d="M60 34L38 66h12L28 98h14L16 132h88L78 98h14L70 66h12z"/><path class="tree-trunk" d="M52 132h16v14H52z"/><circle class="b b1" cx="52" cy="60" r="3.5"/><circle class="b b2" cx="70" cy="80" r="3.5"/><circle class="b b3" cx="44" cy="92" r="3.5"/><circle class="b b1" cx="78" cy="112" r="3.5"/><circle class="b b2" cx="56" cy="118" r="3.5"/><circle class="b b3" cx="36" cy="124" r="3.5"/><circle class="b b1" cx="62" cy="86" r="3"/></svg></div>
-    <p class="eyebrow">POVERLJIVO · SAMO ZA TEBE</p>
+  <main>
+    <p class="eyebrow">STATUS</p>
 
-    <h1>WINTER<br><em>MYSTERY</em></h1>
+    <h1>Poklon je<br><em>preuzet</em></h1>
 
-    <p class="intro">
-      Nova godina donosi posebnu avanturu.
-      Pred tobom je pet tragova.
-      Reši ih i otkrij šta te čeka.
-    </p>
+    <p class="line">Sada se samo čeka.</p>
 
-    <button id="startButton" class="primary">
-      ZAPOČNI AVANTURU <span>→</span>
-    </button>
-  </section>
+    <p class="countdown-label" id="cdLabel">DO POLASKA</p>
 
-  <!-- ZAGONETKE -->
-  <section id="game" class="game hidden" aria-live="polite">
-
-    <div class="progress-label">
-      <span id="stageLabel">TRAG 1 OD 5</span>
-      <span id="progressText">0%</span>
+    <div class="countdown" id="countdown">
+      <div class="unit"><b id="d">—</b><small>DANA</small></div>
+      <div class="unit"><b id="h">—</b><small>SATI</small></div>
+      <div class="unit"><b id="m">—</b><small>MINUTA</small></div>
+      <div class="unit"><b id="s">—</b><small>SEKUNDI</small></div>
     </div>
 
-    <div class="progress">
-      <span id="progressBar"></span>
-    </div>
+    <p class="target-date" id="targetDate">11. avgust 2027.</p>
+  </main>
 
-    <article id="puzzleScene" class="puzzle-scene">
+  <footer>SREĆNA NOVA GODINA</footer>
 
-      <div class="card">
-        <svg class="holly" viewBox="0 0 70 50" aria-hidden="true"><path class="leaf" d="M34 28C26 20 14 20 4 24c5 2 5 6 3 9 4-1 7 1 8 5 3-4 7-4 10-2 0-4 4-6 9-8z"/><path class="leaf" d="M36 28c6-10 17-14 28-12-4 3-3 7-1 10-4 0-7 3-7 7-4-3-8-2-10 1-1-4-5-5-10-6z"/><circle class="berry" cx="33" cy="30" r="4.5"/><circle class="berry" cx="40" cy="32" r="4"/><circle class="berry" cx="36" cy="37" r="4"/></svg><svg class="bow" viewBox="0 0 64 34" aria-hidden="true"><path d="M32 17C24 4 8 2 6 10s14 10 26 7zM32 17c8-13 24-15 26-7s-14 10-26 7zM32 17l-9 15M32 17l9 15"/><circle cx="32" cy="17" r="3.5"/></svg>
+</div>
 
-        <p class="eyebrow" id="category">ZAGONETKA</p>
-
-        <h2 id="questionTitle"></h2>
-
-        <p id="questionText" class="question"></p>
-
-        <div id="extra" class="extra hidden"></div>
-
-        <form id="answerForm">
-          <label class="sr-only" for="answer">Tvoj odgovor</label>
-          <input
-            id="answer"
-            type="text"
-            placeholder="Upiši odgovor..."
-            autocomplete="off"
-            required
-          >
-
-          <button class="primary" type="submit">
-            PROVERI <span>→</span>
-          </button>
-        </form>
-
-        <p id="feedback" class="feedback" role="status"></p>
-
-        <button id="hintButton" class="hint-button" type="button">
-          Treba mi mali nagoveštaj
-        </button>
-
-        <p id="hint" class="hint hidden"></p>
-
-      </div>
-
-      <div class="photo-caption">
-        TARA · ZIMSKA AVANTURA
-      </div>
-
-    </article>
-  </section>
-
-  <!-- LAZNO PUTOVANJE -->
-  <section id="finish" class="finish hidden">
-
-    <div class="sparkle">✧ ❄ ✧</div>
-
-    <p class="eyebrow">SISTEM: PRISTUP ODOBREN</p>
-
-    <h2>ČESTITAMO!<br>
-      <em>OSVOJILA SI PUTOVANJE!</em>
-    </h2>
-
-    <p class="intro">
-      Svi tragovi su rešeni.
-      Evo podataka o tvojoj nagradi:
-    </p>
-
-    <div class="travel-card">
-      <svg class="holly" viewBox="0 0 70 50" aria-hidden="true"><path class="leaf" d="M34 28C26 20 14 20 4 24c5 2 5 6 3 9 4-1 7 1 8 5 3-4 7-4 10-2 0-4 4-6 9-8z"/><path class="leaf" d="M36 28c6-10 17-14 28-12-4 3-3 7-1 10-4 0-7 3-7 7-4-3-8-2-10 1-1-4-5-5-10-6z"/><circle class="berry" cx="33" cy="30" r="4.5"/><circle class="berry" cx="40" cy="32" r="4"/><circle class="berry" cx="36" cy="37" r="4"/></svg><svg class="bow" viewBox="0 0 64 34" aria-hidden="true"><path d="M32 17C24 4 8 2 6 10s14 10 26 7zM32 17c8-13 24-15 26-7s-14 10-26 7zM32 17l-9 15M32 17l9 15"/><circle cx="32" cy="17" r="3.5"/></svg>
-
-      <div id="travelPhoto" class="travel-photo hidden" aria-hidden="true"></div>
-
-      <div class="travel-card-top">
-        <span>TAJNI DOSIJE · REZERVACIJA</span>
-        <b>POTVRĐENO</b>
-      </div>
-
-      <div class="travel-row">
-        <small>DESTINACIJA</small>
-        <strong>Tara, Srbija</strong>
-      </div>
-
-      <div class="travel-row">
-        <small>DATUM PUTOVANJA</small>
-        <strong>4–6. januar 2027.</strong>
-      </div>
-
-      <div class="travel-row">
-        <small>TRAJANJE</small>
-        <strong>2 noćenja</strong>
-      </div>
-
-      <p class="travel-note">
-        Spakuj se za zimsku avanturu!
-      </p>
-
-    </div>
-
-    <button id="saveTripButton" class="primary">
-      OTKLJUČAJ TAJNI DOKUMENT <span>🔒</span>
-    </button>
-
-  </section>
-
-  <!-- ODBROJAVANJE -->
-  <section id="countdown" class="countdown hidden" aria-live="assertive">
-    <span id="countdownNumber" class="countdown-number">3</span>
-  </section>
-
-  <!-- PRAVO IZNENADJENJE -->
-  <section id="realReveal" class="real-reveal hidden">
-
-    <div class="sparkle">✦ ✧ ✦</div>
-
-    <p class="eyebrow">ČEKAJ… POSTOJI JOŠ JEDNA TAJNA</p>
-
-    <h2>OVO JE BILA<br>
-      <em>SAMO MALA PODVALA!</em>
-    </h2>
-
-    <p class="intro">
-      Pravo iznenađenje tek počinje.
-    </p>
-
-    <div id="realSurpriseArt" class="real-trip-art">
-      <img
-        id="realSurpriseImg"
-        src="assets/real-surprise.png"
-        alt="KATSEYE i Sziget Festival"
-      >
-    </div>
-
-    <p class="real-date">11. AVGUST 2027.</p>
-
-    <p class="real-copy">
-      Srećna Nova godina! Mislila si da znaš gde ideš…
-      <br>
-      <em>Ali prava avantura tek počinje.</em>
-    </p>
-
-    <a
-      class="primary link-button"
-      href="https://share.google/URPlfSsNa7F1lwZKi"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      OTKRIJ PRAVU POTVRDU <span>↗</span>
-    </a>
-
-    <p class="love-note">
-      Spremi se za nešto potpuno drugačije. ❤️
-    </p>
-
-  </section>
-
-  <footer>
-    WINTER MYSTERY · TAJNA MISIJA 2027
-  </footer>
-
-</main>
-
-<script src="script.js"></script>
+<script>
+(function () {
+  var TARGET = new Date('2027-08-11T00:00:00+02:00').getTime();
+  var box = document.getElementById('countdown');
+  var label = document.getElementById('cdLabel');
+  var dateLine = document.getElementById('targetDate');
+  var el = {
+    d: document.getElementById('d'),
+    h: document.getElementById('h'),
+    m: document.getElementById('m'),
+    s: document.getElementById('s')
+  };
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function tick() {
+    var left = TARGET - Date.now();
+    if (left <= 0) {
+      box.style.display = 'none';
+      label.style.display = 'none';
+      dateLine.className = 'arrived';
+      dateLine.textContent = 'Stigao je dan!';
+      clearInterval(timer);
+      return;
+    }
+    var sec = Math.floor(left / 1000);
+    el.d.textContent = Math.floor(sec / 86400);
+    el.h.textContent = pad(Math.floor(sec / 3600) % 24);
+    el.m.textContent = pad(Math.floor(sec / 60) % 60);
+    el.s.textContent = pad(sec % 60);
+  }
+  tick();
+  var timer = setInterval(tick, 1000);
+})();
+</script>
 
 </body>
 </html>
