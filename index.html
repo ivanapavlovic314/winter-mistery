@@ -1,212 +1,109 @@
-
 <!DOCTYPE html>
 <html lang="sr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2a">
-  <title>Winter Mystery | Tajna misija</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="robots" content="noindex">
+  <title>Poklon je preuzet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;600&display=swap">
+  <style>
+    :root{
+      --navy:#101b2a; --gold:#d9c69b; --cream:#f4efe4;
+      --muted:#b9c2cd; --line:rgba(217,198,155,.28);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; color:var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(69,100,128,.35), transparent 52%),
+        linear-gradient(145deg,#0b1420, var(--navy) 55%, #142438);
+      font-family:Montserrat, sans-serif;
+      display:flex; justify-content:center; padding:22px 14px;
+    }
+    .shell{
+      width:min(100%,720px); min-height:calc(100vh - 44px);
+      border:1px solid var(--line); border-radius:22px;
+      padding:clamp(20px,5vw,42px);
+      display:flex; flex-direction:column;
+      position:relative; overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,.025), transparent);
+      box-shadow:0 24px 80px rgba(0,0,0,.28);
+    }
+    .shell:before,.shell:after{
+      content:"✧"; position:absolute; color:rgba(217,198,155,.18);
+      font-size:90px; pointer-events:none;
+    }
+    .shell:before{top:16%; right:5%}
+    .shell:after{bottom:13%; left:4%; font-size:58px}
+    .topline{display:flex; justify-content:space-between; align-items:center; gap:12px}
+    .seal{
+      border:1px solid var(--gold); color:var(--gold);
+      padding:7px 10px; font-size:9px; letter-spacing:.2em;
+    }
+    .year{font-size:10px; letter-spacing:.18em; color:var(--muted)}
+    main.card{
+      margin:auto 0; text-align:center;
+      position:relative; z-index:1; padding:50px 10px;
+    }
+    .gift{width:96px; height:96px; margin:0 auto 30px; display:block}
+    .eyebrow{font-size:10px; letter-spacing:.18em; color:var(--muted); margin:0}
+    h1{
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600; font-size:clamp(50px,11vw,82px); line-height:.9;
+      letter-spacing:.02em; margin:22px 0 0;
+    }
+    h1 em{font-style:normal; color:var(--gold)}
+    .line{
+      font-family:"Cormorant Garamond", serif;
+      font-size:clamp(19px,4vw,24px); line-height:1.5;
+      color:#e4e0d8; margin:28px auto 0; max-width:30ch;
+    }
+    .rule{
+      display:flex; align-items:center; justify-content:center;
+      gap:14px; margin:38px 0 0; color:var(--gold); font-size:15px;
+    }
+    .rule i{display:block; width:62px; height:1px; background:var(--line)}
+    footer{
+      text-align:center; margin-top:38px; position:relative; z-index:1;
+      font-size:10px; letter-spacing:.18em; color:var(--muted);
+    }
+  </style>
 </head>
 <body>
 
-<main class="shell">
-
-  <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="ornament ornament-left" aria-hidden="true"></div>
-  <div class="ornament ornament-right" aria-hidden="true"></div>
+<div class="shell">
 
   <header class="topline">
-    <span class="seal">CLASSIFIED · 2027</span>
-    <span class="year">NOVOGODIŠNJA MISIJA</span>
+    <span class="seal">MISIJA ZAVRŠENA</span>
+    <span class="year">NOVA GODINA 2027</span>
   </header>
 
-  <!-- POCETNI EKRAN -->
-  <section id="intro" class="hero">
-    <div class="hero-emblem" aria-hidden="true"><svg class="tree" viewBox="0 0 120 150"><path class="tree-star" d="M60 4l4.5 9.5 10.5 1.3-7.7 7.2 2 10.3L60 27.2l-9.3 5.1 2-10.3-7.7-7.2 10.5-1.3z"/><path class="tree-body" d="M60 34L38 66h12L28 98h14L16 132h88L78 98h14L70 66h12z"/><path class="tree-trunk" d="M52 132h16v14H52z"/><circle class="b b1" cx="52" cy="60" r="3.5"/><circle class="b b2" cx="70" cy="80" r="3.5"/><circle class="b b3" cx="44" cy="92" r="3.5"/><circle class="b b1" cx="78" cy="112" r="3.5"/><circle class="b b2" cx="56" cy="118" r="3.5"/><circle class="b b3" cx="36" cy="124" r="3.5"/><circle class="b b1" cx="62" cy="86" r="3"/></svg></div>
-    <p class="eyebrow">POVERLJIVO · SAMO ZA TEBE</p>
+  <main class="card">
 
-    <h1>WINTER<br><em>MYSTERY</em></h1>
+    <svg class="gift" viewBox="0 0 100 100" aria-hidden="true">
+      <rect x="18" y="38" width="64" height="48" rx="5" fill="none" stroke="#d9c69b" stroke-width="2.5"/>
+      <rect x="13" y="26" width="74" height="16" rx="4" fill="none" stroke="#d9c69b" stroke-width="2.5"/>
+      <path d="M50 26v60" stroke="#d9c69b" stroke-width="2.5"/>
+      <path d="M50 26c-6-12-22-14-22-5 0 6 10 7 22 5zM50 26c6-12 22-14 22-5 0 6-10 7-22 5z"
+            fill="none" stroke="#d9c69b" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
 
-    <p class="intro">
-      Nova godina donosi posebnu avanturu.
-      Pred tobom je pet tragova.
-      Reši ih i otkrij šta te čeka.
-    </p>
+    <p class="eyebrow">STATUS</p>
 
-    <button id="startButton" class="primary">
-      ZAPOČNI AVANTURU <span>→</span>
-    </button>
-  </section>
+    <h1>Poklon je<br><em>preuzet</em></h1>
 
-  <!-- ZAGONETKE -->
-  <section id="game" class="game hidden" aria-live="polite">
+    <p class="line">Ova stranica više nije aktivna.</p>
 
-    <div class="progress-label">
-      <span id="stageLabel">TRAG 1 OD 5</span>
-      <span id="progressText">0%</span>
-    </div>
+    <div class="rule"><i></i>❄<i></i></div>
 
-    <div class="progress">
-      <span id="progressBar"></span>
-    </div>
+  </main>
 
-    <article id="puzzleScene" class="puzzle-scene">
+  <footer>SREĆNA NOVA GODINA</footer>
 
-      <div class="card">
-        <svg class="holly" viewBox="0 0 70 50" aria-hidden="true"><path class="leaf" d="M34 28C26 20 14 20 4 24c5 2 5 6 3 9 4-1 7 1 8 5 3-4 7-4 10-2 0-4 4-6 9-8z"/><path class="leaf" d="M36 28c6-10 17-14 28-12-4 3-3 7-1 10-4 0-7 3-7 7-4-3-8-2-10 1-1-4-5-5-10-6z"/><circle class="berry" cx="33" cy="30" r="4.5"/><circle class="berry" cx="40" cy="32" r="4"/><circle class="berry" cx="36" cy="37" r="4"/></svg><svg class="bow" viewBox="0 0 64 34" aria-hidden="true"><path d="M32 17C24 4 8 2 6 10s14 10 26 7zM32 17c8-13 24-15 26-7s-14 10-26 7zM32 17l-9 15M32 17l9 15"/><circle cx="32" cy="17" r="3.5"/></svg>
-
-        <p class="eyebrow" id="category">ZAGONETKA</p>
-
-        <h2 id="questionTitle"></h2>
-
-        <p id="questionText" class="question"></p>
-
-        <div id="extra" class="extra hidden"></div>
-
-        <form id="answerForm">
-          <label class="sr-only" for="answer">Tvoj odgovor</label>
-          <input
-            id="answer"
-            type="text"
-            placeholder="Upiši odgovor..."
-            autocomplete="off"
-            required
-          >
-
-          <button class="primary" type="submit">
-            PROVERI <span>→</span>
-          </button>
-        </form>
-
-        <p id="feedback" class="feedback" role="status"></p>
-
-        <button id="hintButton" class="hint-button" type="button">
-          Treba mi mali nagoveštaj
-        </button>
-
-        <p id="hint" class="hint hidden"></p>
-
-      </div>
-
-      <div class="photo-caption">
-        TARA · ZIMSKA AVANTURA
-      </div>
-
-    </article>
-  </section>
-
-  <!-- LAZNO PUTOVANJE -->
-  <section id="finish" class="finish hidden">
-
-    <div class="sparkle">✧ ❄ ✧</div>
-
-    <p class="eyebrow">SISTEM: PRISTUP ODOBREN</p>
-
-    <h2>ČESTITAMO!<br>
-      <em>OSVOJILA SI PUTOVANJE!</em>
-    </h2>
-
-    <p class="intro">
-      Svi tragovi su rešeni.
-      Evo podataka o tvojoj nagradi:
-    </p>
-
-    <div class="travel-card">
-      <svg class="holly" viewBox="0 0 70 50" aria-hidden="true"><path class="leaf" d="M34 28C26 20 14 20 4 24c5 2 5 6 3 9 4-1 7 1 8 5 3-4 7-4 10-2 0-4 4-6 9-8z"/><path class="leaf" d="M36 28c6-10 17-14 28-12-4 3-3 7-1 10-4 0-7 3-7 7-4-3-8-2-10 1-1-4-5-5-10-6z"/><circle class="berry" cx="33" cy="30" r="4.5"/><circle class="berry" cx="40" cy="32" r="4"/><circle class="berry" cx="36" cy="37" r="4"/></svg><svg class="bow" viewBox="0 0 64 34" aria-hidden="true"><path d="M32 17C24 4 8 2 6 10s14 10 26 7zM32 17c8-13 24-15 26-7s-14 10-26 7zM32 17l-9 15M32 17l9 15"/><circle cx="32" cy="17" r="3.5"/></svg>
-
-      <div id="travelPhoto" class="travel-photo hidden" aria-hidden="true"></div>
-
-      <div class="travel-card-top">
-        <span>TAJNI DOSIJE · REZERVACIJA</span>
-        <b>POTVRĐENO</b>
-      </div>
-
-      <div class="travel-row">
-        <small>DESTINACIJA</small>
-        <strong>Tara, Srbija</strong>
-      </div>
-
-      <div class="travel-row">
-        <small>DATUM PUTOVANJA</small>
-        <strong>4–6. januar 2027.</strong>
-      </div>
-
-      <div class="travel-row">
-        <small>TRAJANJE</small>
-        <strong>2 noćenja</strong>
-      </div>
-
-      <p class="travel-note">
-        Spakuj se za zimsku avanturu!
-      </p>
-
-    </div>
-
-    <button id="saveTripButton" class="primary">
-      OTKLJUČAJ TAJNI DOKUMENT <span>🔒</span>
-    </button>
-
-  </section>
-
-  <!-- ODBROJAVANJE -->
-  <section id="countdown" class="countdown hidden" aria-live="assertive">
-    <span id="countdownNumber" class="countdown-number">3</span>
-  </section>
-
-  <!-- PRAVO IZNENADJENJE -->
-  <section id="realReveal" class="real-reveal hidden">
-
-    <div class="sparkle">✦ ✧ ✦</div>
-
-    <p class="eyebrow">ČEKAJ… POSTOJI JOŠ JEDNA TAJNA</p>
-
-    <h2>OVO JE BILA<br>
-      <em>SAMO MALA PODVALA!</em>
-    </h2>
-
-    <p class="intro">
-      Pravo iznenađenje tek počinje.
-    </p>
-
-    <div id="realSurpriseArt" class="real-trip-art">
-      <img
-        id="realSurpriseImg"
-        src="assets/real-surprise.png"
-        alt="KATSEYE i Sziget Festival"
-      >
-    </div>
-
-    <p class="real-date">11. AVGUST 2027.</p>
-
-    <p class="real-copy">
-      Srećna Nova godina! Mislila si da znaš gde ideš…
-      <br>
-      <em>Ali prava avantura tek počinje.</em>
-    </p>
-
-    <a
-      class="primary link-button"
-      href="https://share.google/URPlfSsNa7F1lwZKi"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      OTKRIJ PRAVU POTVRDU <span>↗</span>
-    </a>
-
-    <p class="love-note">
-      Spremi se za nešto potpuno drugačije. ❤️
-    </p>
-
-  </section>
-
-  <footer>
-    WINTER MYSTERY · TAJNA MISIJA 2027
-  </footer>
-
-</main>
-
-<script src="script.js"></script>
+</div>
 
 </body>
 </html>
